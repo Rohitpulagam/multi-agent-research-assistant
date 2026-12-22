@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResearchMind · Research desk</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="bar"><button class="brand" onclick="home()"><svg viewBox="0 0 36 36" width="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 3 33 11 18 19 3 11Z M3 18 18 26 33 18 M3 25 18 33 33 25"/></g></svg>ResearchMind</button>
+<nav><button data-page="desk">Workspace</button><button data-page="history">History</button><button data-page="analytics">How it works</button></nav>
+<button id="theme" title="Toggle theme" aria-label="Toggle theme">◐</button><button id="settings">Settings</button></div></header>
+<main>
+<div id="notice" role="alert" hidden></div>
+<section id="desk">
+<div class="hero"><div class="eyebrow"><i></i> RESEARCH DESK &nbsp; / &nbsp; 01</div>
+<h1>What are you<br>investigating<span>?</span></h1>
+<p>Plan the search, compare evidence and inspect each citation.</p></div>
+<div class="panel">
+<div class="modes" id="modes"><button>Demo</button><button>Web</button><button>PDF</button><button>Hybrid</button></div>
+<textarea id="topic" maxlength="260" aria-label="Research question" placeholder="Ask a specific research question…"></textarea>
+<input id="files" type="file" multiple accept=".pdf" hidden>
+<div class="actions"><label>Depth &nbsp;<select id="depth"><option>Quick</option><option selected>Standard</option><option>Deep</option></select></label>
+<button class="primary" id="plan">Review plan &nbsp; →</button></div></div>
+<p id="help"></p>
+<div id="approval" class="panel" hidden><div class="between"><h2>Review the plan</h2><button id="add">+ Analyst</button></div>
+<p>Edit each analyst’s role and search question. Web searches use these questions. PDF mode reads only your uploads.</p><div id="team"></div><button class="primary" id="run">Approve & run →</button></div>
+<div class="strip"><div><b>01 &nbsp; Plan</b><p>Choose the questions.</p></div><div><b>02 &nbsp; Rank</b><p>Compare passages.</p></div><div><b>03 &nbsp; Review</b><p>Trace claims to sources.</p></div></div>
+</section>
+<section id="progress" hidden><small>RESEARCH IN PROGRESS</small><h2 id="running"></h2><progress></progress><div id="steps"></div><p>If you leave, check History for the completed report.</p></section>
+<section id="result" hidden><div class="between"><button onclick="home()">← New research</button><div><button id="md">↓ Markdown</button> <button onclick="print()">Print / PDF</button></div></div>
+<small id="tag"></small><h2 id="title"></h2><div id="trace"></div>
+<div id="findings"></div><h3>Original passages</h3><div id="sources"></div>
+<div class="panel noprint"><h3>Ask about these passages</h3><p>Follow-ups search the passages above. Start new research to search the entire PDF or web again.</p><div id="answers"></div><form id="chat"><input id="question" placeholder="Ask a follow-up…" required minlength="3" maxlength="260"><button class="primary">Ask →</button></form></div></section>
+<section id="history" hidden><small>THIS BROWSER</small><h2>Recent reports</h2><p>Available for up to 24 hours on this server. Export anything you want to keep.</p><div id="past"></div></section>
+<section id="analytics" hidden><small>SOURCES AND ANSWERS</small><h2>Where does the text come from?</h2>
+<article><h3>PDF</h3><p>The app reads text from your uploaded files and keeps the page numbers. A summary samples different parts of each document. A specific question searches for matching words and, if enabled, related meanings.</p></article>
+<article><h3>Web</h3><p>Tavily returns short excerpts and links for the approved queries. The app uses those excerpts. Open a link to check the full article.</p></article>
+<article><h3>Hybrid</h3><p>Combines both sources. Web searches use the approved queries. Gemini receives selected text from both sources.</p></article>
+<article><h3>Demo</h3><p>Uses only the included example notes about fraud detection. No live search or model generation.</p></article>
+<article><h3>How to read the answer</h3><p>Each source number links to an original passage. A quotation shows the words Gemini used. Compare the claim with its context. If Gemini is unavailable, the app labels the excerpts and skips the AI answer.</p></article></section>
+</main>
+<dialog id="config"><h2>Settings</h2><p id="configtext"></p><label>Live access code<input id="code" type="password" autocomplete="off" placeholder="Presenter code only"></label><p>Kept in memory until reload. Never enter provider API keys here.</p><button class="primary" onclick="by('config').close()">Done</button></dialog>
+<script src="/static/app.js"></script></body></html>

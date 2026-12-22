@@ -1,0 +1,10 @@
+services:
+  researchmind:
+    image: researchmind-researchmind
+    pull_policy: never
+    volumes:
+      - ./research.py:/home/user/app/research.py:ro
+      - ./main.py:/home/user/app/main.py:ro
+      - ./ranking.py:/home/user/app/ranking.py:ro
+      - ./personas.py:/home/user/app/personas.py:ro
+      - ./static:/home/user/app/static:ro

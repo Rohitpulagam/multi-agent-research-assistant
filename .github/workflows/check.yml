@@ -1,0 +1,18 @@
+name: ResearchMind checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: docker build --build-arg SEMANTIC=0 -t researchmind .
+      - run: docker run -d --name app -p 127.0.0.1:7860:7860 researchmind
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: curl --fail --retry 10 --retry-connrefused http://127.0.0.1:7860/health && python tests/browser.py
+      - if: failure()
+        run: docker logs app

@@ -1,0 +1,18 @@
+services:
+  researchmind:
+    build:
+      context: .
+      args:
+        SEMANTIC: ${SEMANTIC:-1}
+    ports:
+      - "127.0.0.1:7860:7860"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      LIVE_ACCESS_CODE: ${LIVE_ACCESS_CODE:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+      DB_PATH: /home/user/app/store/sessions.sqlite
+    volumes:
+      - history:/home/user/app/store
+volumes:
+  history:
